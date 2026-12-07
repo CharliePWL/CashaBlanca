@@ -1,0 +1,22 @@
+{
+  "type": "BanknoteList",
+  "data": [
+    {
+      "kind": "standard",
+      "serialNumber": "AL84792",
+      "country": {
+        "name": "Denmark",
+        "isoCode": "DK"
+      },
+      "currency": {
+        "code": "DKK",
+        "symbol": "kr"
+      },
+      "denomination": 200.0,
+      "printYear": 2019,
+      "condition": "Very Good",
+      "estimatedValue": 28.95,
+      "favorite": false
+    }
+  ]
+}

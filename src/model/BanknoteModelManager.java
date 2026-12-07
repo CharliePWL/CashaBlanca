@@ -8,8 +8,8 @@ import java.util.ArrayList;
 
 public class BanknoteModelManager implements BanknoteModel
 {
-    private static final String BANKNOTES_FILE = "banknotes.bin";
-    private static final String RATES_FILE = "rates.bin";
+    private static final String BANKNOTES_FILE = "banknotes.json";
+    private static final String RATES_FILE = "rates.json";
 
     private BanknoteList banknoteList;
     private ArrayList<ExchangeRate> exchangeRates;
