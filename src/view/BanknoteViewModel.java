@@ -287,6 +287,6 @@ public class BanknoteViewModel
     {
         statsText.set("Showing " + banknotes.size() + " of " + modelManager.getTotalBanknotes()
                 + " | Countries: " + modelManager.getUniqueCountriesCount()
-                + " | Total Value: " + String.format("%.2f", modelManager.getTotalValue()));
+                + " | Total Value in USD: " + String.format("%.2f", modelManager.getTotalValue()));
     }
 }
