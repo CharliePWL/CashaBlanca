@@ -55,7 +55,7 @@ public class ManageCollectionViewController
         sortBox.getSelectionModel().selectFirst();
 
         filterConditionBox.setItems(FXCollections.observableArrayList(
-                "All", "Uncirculated", "Fine", "Good", "Poor"));
+                "All", "Very Good", "Good", "Fine", "Poor"));
         filterConditionBox.getSelectionModel().selectFirst();
 
         banknoteTable.setItems(viewModel.getBanknotes());

@@ -14,18 +14,26 @@ import model.Denomination;
 import model.SpecialBanknote;
 import model.StandardBanknote;
 
+import java.time.Year;
+
 public class AddBanknoteViewController
 {
-    @FXML private TextField countryField;
+    @FXML private ComboBox<String> countryBox;
     @FXML private ComboBox<Currency> currencyBox;
     @FXML private TextField denominationField;
-    @FXML private TextField yearField;
+    @FXML private ComboBox<Integer> yearBox;
     @FXML private TextField serialField;
     @FXML private ComboBox<String> conditionBox;
     @FXML private TextField estimatedValueField;
     @FXML private TextField signatureField;
     @FXML private TextArea noteField;
     @FXML private Label errorLabel;
+
+    private static final String[] COUNTRY_NAMES = {"Argentina", "Denmark", "France",
+            "Germany", "Italy", "Japan", "Mexico", "Spain", "United Kingdom", "United States"};
+    private static final String[] COUNTRY_CODES = {"AR", "DK", "FR",
+            "DE", "IT", "JP", "MX", "ES", "GB", "US"};
+    private static final int FIRST_YEAR = 1900;
 
     private BanknoteViewModel viewModel;
     private ViewHandler viewHandler;
@@ -41,7 +49,12 @@ public class AddBanknoteViewController
         this.viewModel = viewModel;
 
         currencyBox.setItems(FXCollections.observableArrayList(viewModel.getCurrencies()));
-        conditionBox.setItems(FXCollections.observableArrayList("Uncirculated", "Fine", "Good", "Poor"));
+        conditionBox.setItems(FXCollections.observableArrayList("Very Good", "Good", "Fine", "Poor"));
+        countryBox.setItems(FXCollections.observableArrayList(COUNTRY_NAMES));
+        for (int year = Year.now().getValue(); year >= FIRST_YEAR; year--)
+        {
+            yearBox.getItems().add(year);
+        }
 
         viewModel.errorMessageProperty().set("");
         errorLabel.textProperty().bind(viewModel.errorMessageProperty());
@@ -54,10 +67,15 @@ public class AddBanknoteViewController
         viewModel.errorMessageProperty().set("");
         if (banknoteToEdit != null)
         {
-            countryField.setText(banknoteToEdit.getCountry().getName());
+            String countryName = banknoteToEdit.getCountry().getName();
+            if (!countryBox.getItems().contains(countryName))
+            {
+                countryBox.getItems().add(countryName);
+            }
+            countryBox.setValue(countryName);
             currencyBox.setValue(banknoteToEdit.getCurrency());
             denominationField.setText(banknoteToEdit.getDenomination().toString());
-            yearField.setText(String.valueOf(banknoteToEdit.getPrintDate().getYear()));
+            yearBox.setValue(banknoteToEdit.getPrintDate().getYear());
             serialField.setText(banknoteToEdit.getSerialNumber());
             conditionBox.setValue(banknoteToEdit.getCondition());
             estimatedValueField.setText(String.valueOf(banknoteToEdit.getEstimatedValue()));
@@ -76,10 +94,10 @@ public class AddBanknoteViewController
         }
         else
         {
-            countryField.setText("");
+            countryBox.setValue(null);
             currencyBox.getSelectionModel().selectFirst();
             denominationField.setText("");
-            yearField.setText("");
+            yearBox.setValue(null);
             serialField.setText("");
             conditionBox.getSelectionModel().selectFirst();
             estimatedValueField.setText("");
@@ -98,11 +116,19 @@ public class AddBanknoteViewController
     {
         try
         {
-            String countryName = countryField.getText().trim();
-            String isoCode = countryName.toUpperCase();
-            if (countryName.length() >= 2)
+            String countryName = countryBox.getValue();
+            if (countryName == null)
             {
-                isoCode = countryName.substring(0, 2).toUpperCase();
+                showError("Please choose a country.");
+                return;
+            }
+            String isoCode = "";
+            for (int i = 0; i < COUNTRY_NAMES.length; i++)
+            {
+                if (COUNTRY_NAMES[i].equals(countryName))
+                {
+                    isoCode = COUNTRY_CODES[i];
+                }
             }
             Country country = new Country(countryName, isoCode);
 
@@ -110,8 +136,12 @@ public class AddBanknoteViewController
             double denomValue = Double.parseDouble(denominationField.getText().trim());
             Denomination denomination = new Denomination(denomValue);
 
-            int year = Integer.parseInt(yearField.getText().trim());
-            Date printDate = new Date(year);
+            if (yearBox.getValue() == null)
+            {
+                showError("Please choose a print year.");
+                return;
+            }
+            Date printDate = new Date(yearBox.getValue());
 
             String serial = serialField.getText().trim();
             String condition = conditionBox.getValue();
@@ -150,7 +180,7 @@ public class AddBanknoteViewController
         }
         catch (NumberFormatException e)
         {
-            showError("Denomination, year, and estimated value must be valid numbers.");
+            showError("Denomination and estimated value must be valid numbers.");
         }
         catch (IllegalArgumentException e)
         {

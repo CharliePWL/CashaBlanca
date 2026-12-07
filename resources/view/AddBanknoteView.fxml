@@ -18,44 +18,45 @@
     <children>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Country:" />
-                <TextField fx:id="countryField" prefWidth="250.0" />
+                <Label prefWidth="120.0" text="Country: *" />
+                <ComboBox fx:id="countryBox" prefWidth="250.0" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Currency:" />
+                <Label prefWidth="120.0" text="Currency: *" />
                 <ComboBox fx:id="currencyBox" prefWidth="250.0" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Denomination:" />
+                <Label prefWidth="120.0" text="Denomination: *" />
                 <TextField fx:id="denominationField" prefWidth="250.0" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Year:" />
-                <TextField fx:id="yearField" prefWidth="250.0" />
+                <Label prefWidth="120.0" text="Print Year: *" />
+                <ComboBox fx:id="yearBox" prefWidth="250.0" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Serial Number:" />
+                <Label prefWidth="120.0" text="Serial Number: *" />
                 <TextField fx:id="serialField" prefWidth="250.0" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Condition:" />
+                <Label prefWidth="120.0" text="Condition: *" />
                 <ComboBox fx:id="conditionBox" prefWidth="250.0" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label prefWidth="120.0" text="Estimated Value:" />
-                <TextField fx:id="estimatedValueField" prefWidth="250.0" />
+                <Label prefWidth="120.0" text="Estimated Value: *" />
+                <TextField fx:id="estimatedValueField" prefWidth="200.0" />
+                <Label text="USD" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -70,6 +71,7 @@
                 <TextArea fx:id="noteField" prefHeight="70.0" prefWidth="250.0" />
             </children>
         </HBox>
+        <Label text="* Mandatory field" />
         <Label fx:id="errorLabel" textFill="#ff0000" />
         <HBox alignment="CENTER" spacing="15.0">
             <children>
