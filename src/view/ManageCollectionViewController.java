@@ -35,6 +35,7 @@ public class ManageCollectionViewController
     @FXML private ComboBox<String> filterConditionBox;
     @FXML private CheckBox favoritesOnlyBox;
     @FXML private Label statsLabel;
+    @FXML private Label errorLabel;
 
     private BanknoteViewModel viewModel;
     private ViewHandler viewHandler;
@@ -60,6 +61,7 @@ public class ManageCollectionViewController
 
         banknoteTable.setItems(viewModel.getBanknotes());
         statsLabel.textProperty().bind(viewModel.statsTextProperty());
+        errorLabel.textProperty().bind(viewModel.errorMessageProperty());
 
         viewModel.loadAllBanknotes();
     }
@@ -74,7 +76,7 @@ public class ManageCollectionViewController
         valueColumn.setCellValueFactory(new PropertyValueFactory<>("estimatedValue"));
         favoriteColumn.setCellValueFactory(new PropertyValueFactory<>("favorite"));
 
-        banknoteTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        banknoteTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
     }
 
     @FXML private void handleSearch()
@@ -106,7 +108,7 @@ public class ManageCollectionViewController
         Banknote selected = banknoteTable.getSelectionModel().getSelectedItem();
         if (selected == null)
         {
-            viewModel.statsTextProperty().set("Please select a banknote first");
+            viewModel.errorMessageProperty().set("Please select a banknote first");
             return;
         }
         viewModel.toggleFavorite(selected);
@@ -126,7 +128,7 @@ public class ManageCollectionViewController
         Banknote selected = banknoteTable.getSelectionModel().getSelectedItem();
         if (selected == null)
         {
-            viewModel.statsTextProperty().set("Please select a banknote first");
+            viewModel.errorMessageProperty().set("Please select a banknote first");
             return;
         }
         viewModel.selectedBanknoteProperty().set(selected);
@@ -140,7 +142,7 @@ public class ManageCollectionViewController
         Banknote selected = banknoteTable.getSelectionModel().getSelectedItem();
         if (selected == null)
         {
-            viewModel.statsTextProperty().set("Please select a banknote first");
+            viewModel.errorMessageProperty().set("Please select a banknote first");
             return;
         }
         if (confirmation(selected))

@@ -93,6 +93,8 @@ public class ViewHandler
         popupStage.setResizable(false);
         popupStage.showAndWait();
         popupStage = null;
+        // popups share the error message: don't leave their errors on the main window
+        viewModel.errorMessageProperty().set("");
     }
 
     public Banknote getSelectedBanknote()

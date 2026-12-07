@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import model.Currency;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class ConvertCurrencyViewController
 {
@@ -20,6 +21,7 @@ public class ConvertCurrencyViewController
 
     private BanknoteViewModel viewModel;
     private ViewHandler viewHandler;
+    private String displayedRateText;
 
     public ConvertCurrencyViewController()
     {
@@ -67,9 +69,21 @@ public class ConvertCurrencyViewController
     {
         Currency from = fromCurrencyBox.getValue();
         Currency to = toCurrencyBox.getValue();
+        displayedRateText = null;
+        rateField.setText("");
         if (from != null && to != null)
         {
-            rateField.setText(String.format("%.4f", viewModel.getExchangeRate(from, to)));
+            try
+            {
+                // Locale.US: always a dot as decimal separator, which parseDouble expects
+                displayedRateText = String.format(Locale.US, "%.4f",
+                        viewModel.getExchangeRate(from, to));
+                rateField.setText(displayedRateText);
+            }
+            catch (IllegalArgumentException e)
+            {
+                showError(e.getMessage());
+            }
         }
     }
 
@@ -94,10 +108,20 @@ public class ConvertCurrencyViewController
         viewModel.errorMessageProperty().set("");
         try
         {
+            String rateText = rateField.getText().trim();
+            if (rateText.equals(displayedRateText))
+            {
+                // the field shows a rounded rate: saving it as-is would change the real rate
+                showError("Type a new rate first.");
+                return;
+            }
             Currency from = fromCurrencyBox.getValue();
             Currency to = toCurrencyBox.getValue();
-            double newRate = Double.parseDouble(rateField.getText().trim());
-            viewModel.updateExchangeRate(from, to, newRate);
+            double newRate = Double.parseDouble(rateText.replace(',', '.'));
+            if (viewModel.updateExchangeRate(from, to, newRate))
+            {
+                updateRateField();
+            }
         }
         catch (NumberFormatException e)
         {

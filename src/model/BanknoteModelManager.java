@@ -30,13 +30,29 @@ public class BanknoteModelManager implements BanknoteModel
     @Override public void addBanknote(Banknote banknote)
     {
         banknoteList.addBanknote(banknote);
-        saveData();
+        try
+        {
+            saveData();
+        }
+        catch (IllegalStateException e)
+        {
+            banknoteList.removeBanknote(banknote);
+            throw e;
+        }
     }
 
     @Override public void removeBanknote(Banknote banknote)
     {
         banknoteList.removeBanknote(banknote);
-        saveData();
+        try
+        {
+            saveData();
+        }
+        catch (IllegalStateException e)
+        {
+            banknoteList.addBanknote(banknote);
+            throw e;
+        }
     }
 
     @Override public void updateBanknote(Banknote oldBanknote, Banknote newBanknote)
@@ -56,7 +72,16 @@ public class BanknoteModelManager implements BanknoteModel
             throw e;
         }
         newBanknote.setFavorite(oldBanknote.isFavorite());
-        saveData();
+        try
+        {
+            saveData();
+        }
+        catch (IllegalStateException e)
+        {
+            banknoteList.removeBanknote(newBanknote);
+            banknoteList.addBanknote(oldBanknote);
+            throw e;
+        }
     }
 
     @Override public void toggleFavorite(Banknote banknote)
@@ -66,7 +91,15 @@ public class BanknoteModelManager implements BanknoteModel
             throw new IllegalArgumentException("Invalid data: banknote is required");
         }
         banknote.setFavorite(!banknote.isFavorite());
-        saveData();
+        try
+        {
+            saveData();
+        }
+        catch (IllegalStateException e)
+        {
+            banknote.setFavorite(!banknote.isFavorite());
+            throw e;
+        }
     }
 
     @Override public ArrayList<Banknote> getAllBanknotes()
@@ -151,9 +184,22 @@ public class BanknoteModelManager implements BanknoteModel
             throw new IllegalArgumentException(
                     "Invalid data: rate must be a number above 0");
         }
-        findRate(from, to).setRate(rate);
-        findRate(to, from).setRate(1.0 / rate);
-        saveData();
+        ExchangeRate forward = findRate(from, to);
+        ExchangeRate backward = findRate(to, from);
+        double oldForward = forward.getRate();
+        double oldBackward = backward.getRate();
+        forward.setRate(rate);
+        backward.setRate(1.0 / rate);
+        try
+        {
+            saveData();
+        }
+        catch (IllegalStateException e)
+        {
+            forward.setRate(oldForward);
+            backward.setRate(oldBackward);
+            throw e;
+        }
     }
 
     // ------------------------------------------------------------------ helpers

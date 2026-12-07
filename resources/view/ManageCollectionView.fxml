@@ -21,13 +21,13 @@
         </HBox>
         <TableView fx:id="banknoteTable" prefHeight="350.0" prefWidth="750.0">
             <columns>
-                <TableColumn fx:id="countryColumn" prefWidth="120.0" text="Country" />
-                <TableColumn fx:id="currencyColumn" prefWidth="100.0" text="Currency" />
-                <TableColumn fx:id="denominationColumn" prefWidth="100.0" text="Denomination" />
-                <TableColumn fx:id="yearColumn" prefWidth="80.0" text="Year" />
-                <TableColumn fx:id="conditionColumn" prefWidth="100.0" text="Condition" />
-                <TableColumn fx:id="valueColumn" prefWidth="100.0" text="Est. Value" />
-                <TableColumn fx:id="favoriteColumn" prefWidth="80.0" text="Favorite" />
+                <TableColumn fx:id="countryColumn" minWidth="120.0" prefWidth="120.0" maxWidth="120.0" resizable="false" text="Country" />
+                <TableColumn fx:id="currencyColumn" minWidth="100.0" prefWidth="100.0" maxWidth="100.0" resizable="false" text="Currency" />
+                <TableColumn fx:id="denominationColumn" minWidth="100.0" prefWidth="100.0" maxWidth="100.0" resizable="false" text="Denomination" />
+                <TableColumn fx:id="yearColumn" minWidth="80.0" prefWidth="80.0" maxWidth="80.0" resizable="false" text="Year" />
+                <TableColumn fx:id="conditionColumn" minWidth="100.0" prefWidth="100.0" maxWidth="100.0" resizable="false" text="Condition" />
+                <TableColumn fx:id="valueColumn" minWidth="100.0" prefWidth="100.0" maxWidth="100.0" resizable="false" text="Est. Value" />
+                <TableColumn fx:id="favoriteColumn" minWidth="80.0" prefWidth="80.0" text="Favorite" />
             </columns>
         </TableView>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -40,5 +40,6 @@
             </children>
         </HBox>
         <Label fx:id="statsLabel" text="Showing 0 banknote(s)" />
+        <Label fx:id="errorLabel" textFill="#ff0000" />
     </children>
 </VBox>

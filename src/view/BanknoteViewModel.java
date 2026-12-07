@@ -87,7 +87,7 @@ public class BanknoteViewModel
             applyFilters();
             return true;
         }
-        catch (IllegalArgumentException e)
+        catch (IllegalArgumentException | IllegalStateException e)
         {
             errorMessage.set(e.getMessage());
             return false;
@@ -103,7 +103,7 @@ public class BanknoteViewModel
             applyFilters();
             return true;
         }
-        catch (IllegalArgumentException e)
+        catch (IllegalArgumentException | IllegalStateException e)
         {
             errorMessage.set(e.getMessage());
             return false;
@@ -125,7 +125,7 @@ public class BanknoteViewModel
             errorMessage.set("");
             applyFilters();
         }
-        catch (IllegalArgumentException e)
+        catch (IllegalArgumentException | IllegalStateException e)
         {
             errorMessage.set(e.getMessage());
         }
@@ -144,7 +144,7 @@ public class BanknoteViewModel
             errorMessage.set("");
             applyFilters();
         }
-        catch (IllegalArgumentException e)
+        catch (IllegalArgumentException | IllegalStateException e)
         {
             errorMessage.set(e.getMessage());
         }
@@ -204,7 +204,7 @@ public class BanknoteViewModel
             conversionResult.set(String.format("%.2f %s = %.2f %s",
                     amount, from.getCode(), converted, to.getCode()));
         }
-        catch (IllegalArgumentException e)
+        catch (IllegalArgumentException | IllegalStateException e)
         {
             errorMessage.set(e.getMessage());
             conversionResult.set("");
@@ -220,7 +220,7 @@ public class BanknoteViewModel
             conversionResult.set("Rate updated.");
             return true;
         }
-        catch (IllegalArgumentException e)
+        catch (IllegalArgumentException | IllegalStateException e)
         {
             errorMessage.set(e.getMessage());
             return false;
