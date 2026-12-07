@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="320.0" prefWidth="400.0" spacing="10.0" userData="Convert Currency"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.ConvertCurrencyViewController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="110.0" text="From:" />
+                <ComboBox fx:id="fromCurrencyBox" onAction="#handleCurrencyChanged" prefWidth="240.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="110.0" text="To:" />
+                <ComboBox fx:id="toCurrencyBox" onAction="#handleCurrencyChanged" prefWidth="240.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="110.0" text="Amount:" />
+                <TextField fx:id="amountField" prefWidth="240.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="110.0" text="Rate:" />
+                <TextField fx:id="rateField" prefWidth="140.0" />
+                <Button mnemonicParsing="false" onAction="#handleUpdateRate" text="Update Rate" />
+            </children>
+        </HBox>
+        <Label fx:id="resultLabel" />
+        <Label fx:id="errorLabel" textFill="#ff0000" />
+        <HBox alignment="CENTER" spacing="15.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleConvert" prefWidth="90.0" text="Convert" />
+                <Button mnemonicParsing="false" onAction="#handleBackButton" prefWidth="90.0" text="Close" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

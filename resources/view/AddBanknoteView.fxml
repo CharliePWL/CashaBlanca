@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="520.0" prefWidth="420.0" spacing="8.0" userData="Add / Edit Banknote"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.AddBanknoteViewController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Country:" />
+                <TextField fx:id="countryField" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Currency:" />
+                <ComboBox fx:id="currencyBox" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Denomination:" />
+                <TextField fx:id="denominationField" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Year:" />
+                <TextField fx:id="yearField" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Serial Number:" />
+                <TextField fx:id="serialField" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Condition:" />
+                <ComboBox fx:id="conditionBox" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Estimated Value:" />
+                <TextField fx:id="estimatedValueField" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Signature:" />
+                <TextField fx:id="signatureField" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <HBox alignment="TOP_LEFT" spacing="10.0">
+            <children>
+                <Label prefWidth="120.0" text="Note:" />
+                <TextArea fx:id="noteField" prefHeight="70.0" prefWidth="250.0" />
+            </children>
+        </HBox>
+        <Label fx:id="errorLabel" textFill="#ff0000" />
+        <HBox alignment="CENTER" spacing="15.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleAddButton" prefWidth="90.0" text="Save" />
+                <Button mnemonicParsing="false" onAction="#handleCancelButton" prefWidth="90.0" text="Cancel" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
