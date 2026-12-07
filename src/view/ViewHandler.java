@@ -6,7 +6,7 @@ import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.Banknote;
-import model.BanknoteModelManager;
+import model.BanknoteModel;
 
 public class ViewHandler
 {
@@ -16,7 +16,7 @@ public class ViewHandler
     private BanknoteViewModel viewModel;
     private Banknote selectedBanknote;
 
-    public ViewHandler(BanknoteModelManager modelManager)
+    public ViewHandler(BanknoteModel modelManager)
     {
         this.viewModel = new BanknoteViewModel(modelManager);
         this.currentScene = new Scene(new Region());

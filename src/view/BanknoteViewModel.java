@@ -7,14 +7,14 @@ import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.Banknote;
-import model.BanknoteModelManager;
+import model.BanknoteModel;
 import model.Currency;
 
 import java.util.ArrayList;
 
 public class BanknoteViewModel
 {
-    private BanknoteModelManager modelManager;
+    private BanknoteModel modelManager;
     private ObservableList<Banknote> banknotes;
     private ObjectProperty<Banknote> selectedBanknote;
     private StringProperty errorMessage;
@@ -26,7 +26,7 @@ public class BanknoteViewModel
     private boolean favoritesOnly;
     private String sortCriteria;
 
-    public BanknoteViewModel(BanknoteModelManager modelManager)
+    public BanknoteViewModel(BanknoteModel modelManager)
     {
         this.modelManager = modelManager;
         this.banknotes = FXCollections.observableArrayList();
