@@ -2,104 +2,59 @@ package model;
 
 import utils.MyFileHandler;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 
 public class BanknoteModelManager implements BanknoteModel
 {
-    private static final String BANKNOTES_FILE = "banknotes.json";
-    private static final String RATES_FILE = "rates.json";
+    private final String RATES_FILE = "rates.bin";
+    private final String BANKNOTES_FILE = "banknotes.bin";
 
     private BanknoteList banknoteList;
     private ArrayList<ExchangeRate> exchangeRates;
     private ArrayList<Currency> currencies;
-    private final MyFileHandler fileHandler;
+    private MyFileHandler fileHandler;
 
     public BanknoteModelManager(MyFileHandler fileHandler)
     {
         this.fileHandler = fileHandler;
-        this.banknoteList = new BanknoteList();
         createCurrencies();
-        createDefaultRates();
         loadData();
     }
-
-    // ---------------------------------------------------------------- banknotes
 
     @Override public void addBanknote(Banknote banknote)
     {
         banknoteList.addBanknote(banknote);
-        try
-        {
-            saveData();
-        }
-        catch (IllegalStateException e)
-        {
-            banknoteList.removeBanknote(banknote);
-            throw e;
-        }
+        saveData();
     }
 
     @Override public void removeBanknote(Banknote banknote)
     {
         banknoteList.removeBanknote(banknote);
-        try
-        {
-            saveData();
-        }
-        catch (IllegalStateException e)
-        {
-            banknoteList.addBanknote(banknote);
-            throw e;
-        }
+        saveData();
     }
 
-    @Override public void updateBanknote(Banknote oldBanknote, Banknote newBanknote)
+    @Override public void updateBanknote(Banknote oldBanknote,
+                                         Banknote newBanknote)
     {
-        if (oldBanknote == null || newBanknote == null)
-        {
-            throw new IllegalArgumentException("Invalid data: banknote is required");
-        }
         banknoteList.removeBanknote(oldBanknote);
         try
         {
+            newBanknote.setFavorite(oldBanknote.isFavorite());
             banknoteList.addBanknote(newBanknote);
-        }
-        catch (IllegalArgumentException e)
-        {
-            banknoteList.addBanknote(oldBanknote);
-            throw e;
-        }
-        newBanknote.setFavorite(oldBanknote.isFavorite());
-        try
-        {
-            saveData();
         }
         catch (IllegalStateException e)
         {
-            banknoteList.removeBanknote(newBanknote);
             banknoteList.addBanknote(oldBanknote);
             throw e;
         }
+        saveData();
     }
 
     @Override public void toggleFavorite(Banknote banknote)
     {
-        if (banknote == null)
-        {
-            throw new IllegalArgumentException("Invalid data: banknote is required");
-        }
         banknote.setFavorite(!banknote.isFavorite());
-        try
-        {
-            saveData();
-        }
-        catch (IllegalStateException e)
-        {
-            banknote.setFavorite(!banknote.isFavorite());
-            throw e;
-        }
+        saveData();
     }
 
     @Override public ArrayList<Banknote> getAllBanknotes()
@@ -142,8 +97,6 @@ public class BanknoteModelManager implements BanknoteModel
         return banknoteList.getUniqueCountriesCount();
     }
 
-    // --------------------------------------------------------------- currencies
-
     @Override public ArrayList<Currency> getCurrencies()
     {
         return new ArrayList<>(currencies);
@@ -152,21 +105,22 @@ public class BanknoteModelManager implements BanknoteModel
     @Override public double getExchangeRate(Currency from, Currency to)
     {
         checkCurrencies(from, to);
-        if (from.getCode().equals(to.getCode()))
+        if (from.equals(to))
         {
             return 1.0;
         }
-        return findRate(from, to).getRate();
+        ExchangeRate rate = findRate(from, to);
+        if (rate == null)
+        {
+            throw new IllegalStateException(
+                    "No exchange rate from " + from.getCode() + " to " + to.getCode());
+        }
+        return rate.getRate();
     }
 
     @Override public double convertCurrency(double amount, Currency from,
                                             Currency to)
     {
-        if (Double.isNaN(amount) || Double.isInfinite(amount) || amount <= 0)
-        {
-            throw new IllegalArgumentException(
-                    "Invalid data: amount must be a number above 0");
-        }
         return amount * getExchangeRate(from, to);
     }
 
@@ -174,117 +128,16 @@ public class BanknoteModelManager implements BanknoteModel
                                              double rate)
     {
         checkCurrencies(from, to);
-        if (from.getCode().equals(to.getCode()))
+        ExchangeRate existing = findRate(from, to);
+        if (existing == null)
         {
-            throw new IllegalArgumentException(
-                    "Invalid data: choose two different currencies");
+            exchangeRates.add(new ExchangeRate(from, to, rate));
         }
-        if (Double.isNaN(rate) || Double.isInfinite(rate) || rate <= 0)
+        else
         {
-            throw new IllegalArgumentException(
-                    "Invalid data: rate must be a number above 0");
+            existing.setRate(rate);
         }
-        ExchangeRate forward = findRate(from, to);
-        ExchangeRate backward = findRate(to, from);
-        double oldForward = forward.getRate();
-        double oldBackward = backward.getRate();
-        forward.setRate(rate);
-        backward.setRate(1.0 / rate);
-        try
-        {
-            saveData();
-        }
-        catch (IllegalStateException e)
-        {
-            forward.setRate(oldForward);
-            backward.setRate(oldBackward);
-            throw e;
-        }
-    }
-
-    // ------------------------------------------------------------------ helpers
-
-    private void checkCurrencies(Currency from, Currency to)
-    {
-        if (from == null || to == null)
-        {
-            throw new IllegalArgumentException("Invalid data: currency is required");
-        }
-    }
-
-    private ExchangeRate findRate(Currency from, Currency to)
-    {
-        for (ExchangeRate exchangeRate : exchangeRates)
-        {
-            if (exchangeRate.getFromCurrency().getCode().equals(from.getCode())
-                    && exchangeRate.getToCurrency().getCode().equals(to.getCode()))
-            {
-                return exchangeRate;
-            }
-        }
-        throw new IllegalArgumentException("No exchange rate stored for "
-                + from.getCode() + " to " + to.getCode());
-    }
-
-    private void createCurrencies()
-    {
-        currencies = new ArrayList<>();
-        currencies.add(new Currency("EUR", "\u20AC"));
-        currencies.add(new Currency("USD", "$"));
-        currencies.add(new Currency("DKK", "kr"));
-        currencies.add(new Currency("GBP", "\u00A3"));
-        currencies.add(new Currency("JPY", "\u00A5"));
-    }
-
-    private void createDefaultRates()
-    {
-        // Amount of each currency worth 1 EUR: EUR, USD, DKK, GBP, JPY
-        double[] perEuro = {1.0, 1.08, 7.46, 0.86, 163.0};
-        exchangeRates = new ArrayList<>();
-        for (int i = 0; i < currencies.size(); i++)
-        {
-            for (int j = 0; j < currencies.size(); j++)
-            {
-                if (i != j)
-                {
-                    exchangeRates.add(new ExchangeRate(currencies.get(i),
-                            currencies.get(j), perEuro[j] / perEuro[i]));
-                }
-            }
-        }
-    }
-
-    // -------------------------------------------------------------- persistence
-
-    @SuppressWarnings("unchecked") private void loadData()
-    {
-        try
-        {
-            banknoteList = (BanknoteList) fileHandler.readFromBinaryFile(
-                    BANKNOTES_FILE);
-        }
-        catch (FileNotFoundException e)
-        {
-            // first run: no file yet, keep the empty list
-        }
-        catch (IOException | ClassNotFoundException | ClassCastException e)
-        {
-            System.err.println("Could not load banknotes: " + e.getMessage());
-        }
-
-        try
-        {
-            exchangeRates = (ArrayList<ExchangeRate>) fileHandler.readFromBinaryFile(
-                    RATES_FILE);
-        }
-        catch (FileNotFoundException e)
-        {
-            // first run: no file yet, keep the preset rates
-        }
-        catch (IOException | ClassNotFoundException | ClassCastException e)
-        {
-            System.err.println("Could not load exchange rates: " + e.getMessage());
-        }
+        saveData();
     }
 
     private void saveData()
@@ -296,7 +149,79 @@ public class BanknoteModelManager implements BanknoteModel
         }
         catch (IOException e)
         {
-            throw new IllegalStateException("Could not save data: " + e.getMessage());
+            System.out.println("Could not save data: " + e.getMessage());
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void loadData()
+    {
+        try
+        {
+            banknoteList = (BanknoteList) fileHandler.readFromBinaryFile(
+                    BANKNOTES_FILE);
+        }
+        catch (IOException | ClassNotFoundException e)
+        {
+            banknoteList = new BanknoteList();
+        }
+        try
+        {
+            exchangeRates = (ArrayList<ExchangeRate>) fileHandler.readFromBinaryFile(
+                    RATES_FILE);
+        }
+        catch (IOException | ClassNotFoundException e)
+        {
+            createDefaultRates();
+        }
+    }
+
+    private void createCurrencies()
+    {
+        currencies = new ArrayList<>();
+        currencies.add(new Currency("EUR", "€"));
+        currencies.add(new Currency("USD", "$"));
+        currencies.add(new Currency("DKK", "kr"));
+        currencies.add(new Currency("GBP", "£"));
+    }
+
+    private void createDefaultRates()
+    {
+        exchangeRates = new ArrayList<>();
+        double[] valueInEur = {1.0, 0.92, 0.134, 1.17};
+        for (int i = 0; i < currencies.size(); i++)
+        {
+            for (int j = 0; j < currencies.size(); j++)
+            {
+                if (i != j)
+                {
+                    double rate = Math.round(valueInEur[i] / valueInEur[j] * 10000)
+                            / 10000.0;
+                    exchangeRates.add(
+                            new ExchangeRate(currencies.get(i), currencies.get(j), rate));
+                }
+            }
+        }
+    }
+
+    private void checkCurrencies(Currency from, Currency to)
+    {
+        if (from == null || to == null)
+        {
+            throw new IllegalArgumentException("Choose both currencies");
+        }
+    }
+
+    private ExchangeRate findRate(Currency from, Currency to)
+    {
+        for (ExchangeRate rate : exchangeRates)
+        {
+            if (rate.getFromCurrency().equals(from) && rate.getToCurrency()
+                    .equals(to))
+            {
+                return rate;
+            }
+        }
+        return null;
     }
 }

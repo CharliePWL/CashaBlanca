@@ -9,14 +9,6 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="module-library" scope="TEST">
-      <library name="junit5">
-        <CLASSES>
-          <root url="jar://$MODULE_DIR$/lib/junit-platform-console-standalone-1.14.5.jar!/" />
-        </CLASSES>
-        <JAVADOC />
-        <SOURCES />
-      </library>
-    </orderEntry>
+    <orderEntry type="library" scope="TEST" name="junit.jupiter" level="project" />
   </component>
 </module>
