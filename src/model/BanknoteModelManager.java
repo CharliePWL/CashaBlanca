@@ -199,6 +199,7 @@ public class BanknoteModelManager implements BanknoteModel
         currencies.add(new Currency("USD", "$"));
         currencies.add(new Currency("DKK", "kr"));
         currencies.add(new Currency("GBP", "£"));
+        currencies.add(new Currency("JPY", "¥"));
     }
 
     private void createDefaultRates()

@@ -29,10 +29,10 @@ public class AddBanknoteViewController
     @FXML private TextArea noteField;
     @FXML private Label errorLabel;
 
-    private static final String[] COUNTRY_NAMES = {"Argentina", "Denmark", "France",
-            "Germany", "Italy", "Japan", "Mexico", "Spain", "United Kingdom", "United States"};
-    private static final String[] COUNTRY_CODES = {"AR", "DK", "FR",
-            "DE", "IT", "JP", "MX", "ES", "GB", "US"};
+    private static final String[] COUNTRY_NAMES = {"Denmark", "France",
+            "Germany", "Italy", "Japan", "Spain", "United Kingdom", "United States"};
+    private static final String[] COUNTRY_CODES = {"DK", "FR",
+            "DE", "IT", "JP", "ES", "GB", "US"};
     private static final int FIRST_YEAR = 1900;
 
     private BanknoteViewModel viewModel;
