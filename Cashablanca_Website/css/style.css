@@ -1,0 +1,101 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #0f172a;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+nav {
+  background-color: #1e293b;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: #2563eb;
+}
+
+main {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  color: #0f172a;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 6px;
+}
+
+ul {
+  margin-left: 20px;
+  margin-top: 8px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #1e293b;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #0f172a;
+  color: #cbd5e1;
+  margin-top: 40px;
+  font-size: 14px;
+}

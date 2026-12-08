@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashablanca - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Cashablanca</h1>
+    <p>Global Paper Banknote Collection &amp; Currency Management System</p>
+</header>
+
+
+
+<main>
+    <section class="card">
+        <h2>About the Project</h2>
+        <p>
+            <strong>Cashablanca</strong> is an offline, single-user JavaFX desktop application built for
+            paper banknote collectors. It helps collectors organize their physical inventory digitally,
+            avoid duplicate entries, track collection statistics, and convert banknote values across
+            major currencies without needing an internet connection or external server.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Live Banknote Collection</h2>
+        <p id="collection-stats">Run the Cashablanca Java app to sync collection stats.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Country</th>
+                <th>Currency</th>
+                <th>Denomination</th>
+                <th>Year</th>
+                <th>Serial Number</th>
+                <th>Condition</th>
+                <th>Est. Value</th>
+                <th>Favorite</th>
+            </tr>
+            </thead>
+            <tbody id="banknote-table-body">
+            <tr>
+                <td colspan="8">No banknotes synced yet. Run the JavaFX app and add a banknote.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>SEP1 Semester Project &mdash; VIA University College | Group 2</p>
+</footer>
+
+<script src="js/collection_data.js"></script>
+<script>
+    if (window.CASHABLANCA_DATA) {
+      const data = window.CASHABLANCA_DATA;
+      document.getElementById("collection-stats").textContent =
+        "Total Banknotes: " + data.stats.totalBanknotes +
+        " | Unique Countries: " + data.stats.uniqueCountries +
+        " | Total Estimated Value: " + data.stats.totalValue.toFixed(2);
+
+      const tbody = document.getElementById("banknote-table-body");
+      if (data.banknotes.length > 0) {
+        tbody.innerHTML = "";
+        data.banknotes.forEach(function (note) {
+          const row = document.createElement("tr");
+          row.innerHTML =
+            "<td>" + note.country + "</td>" +
+            "<td>" + note.currency + "</td>" +
+            "<td>" + note.denomination + "</td>" +
+            "<td>" + note.year + "</td>" +
+            "<td>" + note.serial + "</td>" +
+            "<td>" + note.condition + "</td>" +
+            "<td>" + note.estimatedValue.toFixed(2) + "</td>" +
+            "<td>" + (note.favorite ? "Yes" : "No") + "</td>";
+          tbody.appendChild(row);
+        });
+      }
+    }
+</script>
+</body>
+</html>
