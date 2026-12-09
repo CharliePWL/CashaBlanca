@@ -12,7 +12,7 @@ body {
 }
 
 header {
-  background-color: #0f172a;
+  background-color: #355E3B;
   color: white;
   padding: 20px 0;
   text-align: center;
@@ -23,26 +23,7 @@ header h1 {
   margin-bottom: 6px;
 }
 
-nav {
-  background-color: #1e293b;
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  padding: 12px;
-}
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 6px 12px;
-  border-radius: 5px;
-}
-
-nav a:hover,
-nav a.active {
-  background-color: #2563eb;
-}
 
 main {
   max-width: 900px;
@@ -61,7 +42,7 @@ main {
 .card h2 {
   color: #0f172a;
   margin-bottom: 10px;
-  border-bottom: 2px solid #2563eb;
+  border-bottom: 2px solid #355E3B;
   padding-bottom: 6px;
 }
 
@@ -87,7 +68,7 @@ th, td {
 }
 
 th {
-  background-color: #1e293b;
+  background-color: #355E3B;
   color: white;
 }
 
