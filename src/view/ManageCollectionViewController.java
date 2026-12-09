@@ -34,7 +34,6 @@ public class ManageCollectionViewController
     @FXML private TableColumn<Banknote, Date> yearColumn;
     @FXML private TableColumn<Banknote, String> conditionColumn;
     @FXML private TableColumn<Banknote, Double> valueColumn;
-    @FXML private TableColumn<Banknote, Boolean> favoriteColumn;
     @FXML private TableColumn<Banknote, Void> actionsColumn;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> sortBox;
@@ -80,7 +79,6 @@ public class ManageCollectionViewController
         yearColumn.setCellValueFactory(new PropertyValueFactory<>("printDate"));
         conditionColumn.setCellValueFactory(new PropertyValueFactory<>("condition"));
         valueColumn.setCellValueFactory(new PropertyValueFactory<>("estimatedValue"));
-        favoriteColumn.setCellValueFactory(new PropertyValueFactory<>("favorite"));
 
         setupActionsColumn();
 
