@@ -2,16 +2,21 @@ package view;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import model.Banknote;
 import model.Country;
 import model.Currency;
@@ -30,6 +35,7 @@ public class ManageCollectionViewController
     @FXML private TableColumn<Banknote, String> conditionColumn;
     @FXML private TableColumn<Banknote, Double> valueColumn;
     @FXML private TableColumn<Banknote, Boolean> favoriteColumn;
+    @FXML private TableColumn<Banknote, Void> actionsColumn;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> sortBox;
     @FXML private ComboBox<String> filterConditionBox;
@@ -52,11 +58,11 @@ public class ManageCollectionViewController
         setupTable();
 
         sortBox.setItems(FXCollections.observableArrayList(
-                "None", "Country", "Year", "Denomination", "Estimated Value"));
+            "None", "Country", "Year", "Denomination", "Estimated Value"));
         sortBox.getSelectionModel().selectFirst();
 
         filterConditionBox.setItems(FXCollections.observableArrayList(
-                "All", "Very Good", "Good", "Fine", "Poor"));
+            "All", "Very Good", "Good", "Fine", "Poor"));
         filterConditionBox.getSelectionModel().selectFirst();
 
         banknoteTable.setItems(viewModel.getBanknotes());
@@ -76,7 +82,98 @@ public class ManageCollectionViewController
         valueColumn.setCellValueFactory(new PropertyValueFactory<>("estimatedValue"));
         favoriteColumn.setCellValueFactory(new PropertyValueFactory<>("favorite"));
 
+        setupActionsColumn();
+
         banknoteTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+    }
+
+    private void setupActionsColumn()
+    {
+        actionsColumn.setCellFactory(param -> new TableCell<>()
+        {
+            private final Button favButton = new Button();
+            private final Button editButton = new Button("✎");
+            private final Button deleteButton = new Button("🗑");
+            private final HBox actionBox = new HBox(6, favButton, editButton, deleteButton);
+
+            {
+                actionBox.setAlignment(Pos.CENTER);
+
+                favButton.setTooltip(new Tooltip("Toggle Favorite"));
+                editButton.setTooltip(new Tooltip("Edit Banknote"));
+                deleteButton.setTooltip(new Tooltip("Remove Banknote"));
+
+                String baseBtnStyle = "-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 14px; -fx-padding: 2 5 2 5;";
+                favButton.setStyle(baseBtnStyle);
+                editButton.setStyle(baseBtnStyle + "-fx-text-fill: #1e293b;");
+                deleteButton.setStyle(baseBtnStyle + "-fx-text-fill: #dc2626;");
+
+                favButton.setOnAction(event -> {
+                    Banknote banknote = getTableView().getItems().get(getIndex());
+                    toggleFavoriteFor(banknote);
+                });
+
+                editButton.setOnAction(event -> {
+                    Banknote banknote = getTableView().getItems().get(getIndex());
+                    editBanknote(banknote);
+                });
+
+                deleteButton.setOnAction(event -> {
+                    Banknote banknote = getTableView().getItems().get(getIndex());
+                    removeBanknote(banknote);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty)
+            {
+                super.updateItem(item, empty);
+                if (empty || getIndex() < 0 || getIndex() >= getTableView().getItems().size())
+                {
+                    setGraphic(null);
+                }
+                else
+                {
+                    Banknote banknote = getTableView().getItems().get(getIndex());
+                    if (banknote.isFavorite())
+                    {
+                        favButton.setText("♥");
+                        favButton.setStyle("-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 14px; -fx-padding: 2 5 2 5; -fx-text-fill: #e11d48;");
+                    }
+                    else
+                    {
+                        favButton.setText("♡");
+                        favButton.setStyle("-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 14px; -fx-padding: 2 5 2 5; -fx-text-fill: #64748b;");
+                    }
+                    setGraphic(actionBox);
+                }
+            }
+        });
+    }
+
+    private void toggleFavoriteFor(Banknote banknote)
+    {
+        viewModel.toggleFavorite(banknote);
+        updateView();
+    }
+
+    private void editBanknote(Banknote banknote)
+    {
+        viewModel.selectedBanknoteProperty().set(banknote);
+        viewHandler.setSelectedBanknote(banknote);
+        viewHandler.openView("edit");
+        banknoteTable.refresh();
+    }
+
+    private void removeBanknote(Banknote banknote)
+    {
+        if (confirmation(banknote))
+        {
+            viewModel.selectedBanknoteProperty().set(banknote);
+            viewModel.removeSelectedBanknote();
+            viewHandler.setSelectedBanknote(null);
+            banknoteTable.refresh();
+        }
     }
 
     @FXML private void handleSearch()
@@ -103,18 +200,6 @@ public class ManageCollectionViewController
         banknoteTable.refresh();
     }
 
-    @FXML private void handleToggleFavorite()
-    {
-        Banknote selected = banknoteTable.getSelectionModel().getSelectedItem();
-        if (selected == null)
-        {
-            viewModel.errorMessageProperty().set("Please select a banknote first");
-            return;
-        }
-        viewModel.toggleFavorite(selected);
-        banknoteTable.refresh();
-    }
-
     @FXML private void handleAddBanknote()
     {
         viewModel.selectedBanknoteProperty().set(null);
@@ -123,43 +208,12 @@ public class ManageCollectionViewController
         banknoteTable.refresh();
     }
 
-    @FXML private void handleEdit()
-    {
-        Banknote selected = banknoteTable.getSelectionModel().getSelectedItem();
-        if (selected == null)
-        {
-            viewModel.errorMessageProperty().set("Please select a banknote first");
-            return;
-        }
-        viewModel.selectedBanknoteProperty().set(selected);
-        viewHandler.setSelectedBanknote(selected);
-        viewHandler.openView("edit");
-        banknoteTable.refresh();
-    }
-
-    @FXML private void handleRemove()
-    {
-        Banknote selected = banknoteTable.getSelectionModel().getSelectedItem();
-        if (selected == null)
-        {
-            viewModel.errorMessageProperty().set("Please select a banknote first");
-            return;
-        }
-        if (confirmation(selected))
-        {
-            viewModel.selectedBanknoteProperty().set(selected);
-            viewModel.removeSelectedBanknote();
-            viewHandler.setSelectedBanknote(null);
-            banknoteTable.refresh();
-        }
-    }
-
     private boolean confirmation(Banknote selectedItem)
     {
         Alert alert = new Alert(AlertType.CONFIRMATION);
         alert.setTitle("Confirmation");
         alert.setHeaderText("Removing item {" + selectedItem.getCurrency().getCode() + ": " +
-                selectedItem.getDenomination() + "}");
+            selectedItem.getDenomination() + "}");
         Optional<ButtonType> result = alert.showAndWait();
         return result.isPresent() && (result.get() == ButtonType.OK);
     }

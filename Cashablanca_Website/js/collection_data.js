@@ -13,7 +13,7 @@ window.CASHABLANCA_DATA = {
       serial: "123445",
       condition: "Very Good",
       estimatedValue: 1000.00,
-      favorite: true,
+      favorite: false,
       signature: "",
       note: ""
     }
