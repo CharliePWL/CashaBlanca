@@ -23,6 +23,7 @@
             <columns>
                 <TableColumn fx:id="countryColumn" minWidth="120.0" prefWidth="120.0" maxWidth="120.0" resizable="false" text="Country" />
                 <TableColumn fx:id="currencyColumn" minWidth="90.0" prefWidth="90.0" maxWidth="90.0" resizable="false" text="Currency" />
+                <TableColumn fx:id="serialColumn" minWidth="90.0" prefWidth="90.0" maxWidth="90.0" resizable="false" text="Serial N." />
                 <TableColumn fx:id="denominationColumn" minWidth="95.0" prefWidth="95.0" maxWidth="95.0" resizable="false" text="Denomination" />
                 <TableColumn fx:id="yearColumn" minWidth="75.0" prefWidth="75.0" maxWidth="75.0" resizable="false" text="Year" />
                 <TableColumn fx:id="conditionColumn" minWidth="95.0" prefWidth="95.0" maxWidth="95.0" resizable="false" text="Condition" />

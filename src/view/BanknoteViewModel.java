@@ -267,20 +267,28 @@ public class BanknoteViewModel
             {
                 continue;
             }
-            if (!query.isEmpty())
+            if (!query.isEmpty() && !matchesSearch(note, query))
             {
-                String countryName = note.getCountry().getName().toLowerCase();
-                String serial = note.getSerialNumber().toLowerCase();
-                if (!countryName.contains(query) && !serial.contains(query))
-                {
-                    continue;
-                }
+                continue;
             }
             filtered.add(note);
         }
 
         banknotes.setAll(filtered);
         updateStats();
+    }
+
+    private boolean matchesSearch(Banknote note, String query)
+    {
+        String text = note.getCountry().getName() + " "
+                + note.getSerialNumber() + " "
+                + note.getCurrency().toString() + " "
+                + note.getDenomination().toString() + " "
+                + note.getPrintDate().toString() + " "
+                + note.getEstimatedValue();
+        String textNoSpaces = text.toLowerCase().replace(" ", "");
+        String queryNoSpaces = query.toLowerCase().replace(" ", "");
+        return textNoSpaces.contains(queryNoSpaces);
     }
 
     private void updateStats()

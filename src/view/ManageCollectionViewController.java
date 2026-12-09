@@ -29,6 +29,7 @@ public class ManageCollectionViewController
 {
     @FXML private TableView<Banknote> banknoteTable;
     @FXML private TableColumn<Banknote, Country> countryColumn;
+    @FXML private TableColumn<Banknote, String> serialColumn;
     @FXML private TableColumn<Banknote, Currency> currencyColumn;
     @FXML private TableColumn<Banknote, Denomination> denominationColumn;
     @FXML private TableColumn<Banknote, Date> yearColumn;
@@ -75,6 +76,7 @@ public class ManageCollectionViewController
     {
         countryColumn.setCellValueFactory(new PropertyValueFactory<>("country"));
         currencyColumn.setCellValueFactory(new PropertyValueFactory<>("currency"));
+        serialColumn.setCellValueFactory(new PropertyValueFactory<>("serialNumber"));
         denominationColumn.setCellValueFactory(new PropertyValueFactory<>("denomination"));
         yearColumn.setCellValueFactory(new PropertyValueFactory<>("printDate"));
         conditionColumn.setCellValueFactory(new PropertyValueFactory<>("condition"));
