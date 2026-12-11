@@ -105,7 +105,6 @@ public class BanknoteList implements Serializable
         return result;
     }
 
-    /** Banknotes with the given condition, ignoring upper and lower case. */
     public ArrayList<Banknote> filterByCondition(String condition)
     {
         if (condition == null || condition.trim().isEmpty())

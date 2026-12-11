@@ -75,7 +75,6 @@ public class ConvertCurrencyViewController
         {
             try
             {
-                // Locale.US: always a dot as decimal separator, which parseDouble expects
                 displayedRateText = String.format(Locale.US, "%.4f",
                         viewModel.getExchangeRate(from, to));
                 rateField.setText(displayedRateText);
@@ -111,7 +110,6 @@ public class ConvertCurrencyViewController
             String rateText = rateField.getText().trim();
             if (rateText.equals(displayedRateText))
             {
-                // the field shows a rounded rate: saving it as-is would change the real rate
                 showError("Type a new rate first.");
                 return;
             }
