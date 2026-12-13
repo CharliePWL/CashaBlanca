@@ -8,8 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class MyFileHandlerTest
 {
-    @Test
-    public void writeAndReadGivesSameObject() throws Exception
+    @Test public void writeAndReadGivesSameObject() throws Exception
     {
         MyFileHandler fileHandler = new MyFileHandler();
         fileHandler.writeToBinaryFile("test.bin", "Hello");

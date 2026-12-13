@@ -205,7 +205,7 @@ public class BanknoteModelManager implements BanknoteModel
     private void createDefaultRates()
     {
         exchangeRates = new ArrayList<>();
-        double[] valueInEur = {1.0, 0.92, 0.134, 1.17};
+        double[] valueInEur = {1.0, 0.92, 0.134, 1.17, 0.0061};
         for (int i = 0; i < currencies.size(); i++)
         {
             for (int j = 0; j < currencies.size(); j++)
