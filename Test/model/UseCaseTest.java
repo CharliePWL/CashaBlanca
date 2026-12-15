@@ -10,15 +10,8 @@ import java.time.Year;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Use-case tests for section 4.3 (UC1-UC4).
- * UC1 Add banknote, UC2 Manage collection, UC3 Edit/remove banknote,
- * UC4 Convert currency and update exchange rate.
- */
 public class UseCaseTest
 {
-    // The model saves to these files. They are moved away during each test
-    // and put back afterward, so the tests never touch your real collection.
     private static final String[] DATA_FILES = {"banknotes.bin", "rates.bin"};
 
     private BanknoteModel model;
@@ -57,8 +50,6 @@ public class UseCaseTest
         return new StandardBanknote(serial, value, "Fine", denmark,
                 new Denomination(100), new Date(1999), dkk);
     }
-
-    // ------------------------------------------------------------ UC1: add
 
     @Test public void uc1_addValidBanknote()
     {
@@ -112,8 +103,6 @@ public class UseCaseTest
         assertThrows(IllegalArgumentException.class, () -> new Date(nextYear));
     }
 
-    // -------------------------------------------------- UC2: manage collection
-
     @Test public void uc2_sortByEstimatedValue()
     {
         model.addBanknote(danishNote("DK1", 80.0));
@@ -134,8 +123,6 @@ public class UseCaseTest
         assertEquals(0, model.searchBanknotes("Japan").size());
     }
 
-    // ---------------------------------------------------- UC3: edit / remove
-
     @Test public void uc3_editBanknoteKeepsFavorite()
     {
         Banknote original = danishNote("DK1", 50.0);
@@ -154,8 +141,6 @@ public class UseCaseTest
         BanknoteModel reopened = new BanknoteModelManager(new MyFileHandler());
         assertEquals(0, reopened.getTotalBanknotes());
     }
-
-    // ------------------------------------------- UC4: convert / update rate
 
     @Test public void uc4_sameCurrencyGivesSameAmount()
     {
