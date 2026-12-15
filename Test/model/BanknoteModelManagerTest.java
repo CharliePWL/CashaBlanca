@@ -11,8 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BanknoteModelManagerTest
 {
-    // The manager saves to these files. They are moved away during each test
-    // and put back afterwards, so the tests never touch your real collection.
     private static final String[] DATA_FILES = {"banknotes.bin", "rates.bin"};
 
     private BanknoteModel model;
@@ -62,7 +60,6 @@ public class BanknoteModelManagerTest
 
     @Test public void convertCurrency()
     {
-        // default rate EUR -> DKK is 7.4627
         assertEquals(746.27, model.convertCurrency(100, eur, dkk), 0.0001);
     }
 
